@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EstatePilot AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">EP</div>
+          <div>
+            <strong>EstatePilot AI</strong>
+            <span>Automated real estate agency</span>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="buy" type="button">
+            <span class="nav-icon">⌂</span>
+            Buy
+          </button>
+          <button class="nav-item" data-view="list" type="button">
+            <span class="nav-icon">＋</span>
+            List Property
+          </button>
+          <button class="nav-item" data-view="dashboard" type="button">
+            <span class="nav-icon">◫</span>
+            Dashboard
+          </button>
+          <button class="nav-item" data-view="architecture" type="button">
+            <span class="nav-icon">⚙</span>
+            Build Plan
+          </button>
+        </nav>
+
+        <div class="profile-panel">
+          <div class="profile-row">
+            <div class="avatar" id="avatar">A</div>
+            <div>
+              <strong id="userName">Alex Buyer</strong>
+              <span id="userStage">Stage: searching</span>
+            </div>
+          </div>
+          <button class="google-button" id="googleLogin" type="button">
+            <span>G</span>
+            Continue with Google
+          </button>
+          <div class="token-card">
+            <span>AI tokens</span>
+            <strong id="tokenCount">120</strong>
+            <button class="quiet-button" id="buyTokens" type="button">Recharge</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Personal real estate assistant</p>
+            <h1 id="viewTitle">Find the next home with an AI that remembers.</h1>
+          </div>
+          <div class="top-actions">
+            <select id="languageSelect" aria-label="Assistant language">
+              <option value="en">English</option>
+              <option value="ro">Romana</option>
+            </select>
+            <button class="primary-button" data-view-shortcut="buy" type="button">Start Search</button>
+          </div>
+        </header>
+
+        <section class="view active" id="buyView">
+          <div class="assistant-layout">
+            <section class="assistant-panel" aria-label="AI assistant">
+              <div class="assistant-header">
+                <div>
+                  <h2>Maya, your buyer agent</h2>
+                  <p id="assistantSubtitle">Tell me budget, location, rooms, lifestyle, or upload the dream in words.</p>
+                </div>
+                <span class="status-pill" id="voiceStatus">Text ready</span>
+              </div>
+
+              <div class="suggestion-strip" id="promptSuggestions"></div>
+
+              <div class="chat-window" id="chatWindow" aria-live="polite"></div>
+
+              <form class="chat-composer" id="chatForm">
+                <button class="icon-button" id="micButton" type="button" aria-label="Start voice input" title="Start voice input">◉</button>
+                <input id="messageInput" type="text" autocomplete="off" placeholder="Find me a 3-room apartment near parks under €180,000" />
+                <button class="send-button" type="submit">Send</button>
+              </form>
+            </section>
+
+            <section class="results-panel" aria-label="Suggested properties">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Top matches</p>
+                  <h2>3 best suggestions</h2>
+                </div>
+                <button class="quiet-button" id="refreshSuggestions" type="button">Refresh</button>
+              </div>
+              <div class="property-grid compact" id="suggestedGrid"></div>
+            </section>
+          </div>
+
+          <section class="search-band">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Manual search</p>
+                <h2>Browse the internal property database</h2>
+              </div>
+            </div>
+            <div class="filters">
+              <input id="filterLocation" type="search" placeholder="Location" />
+              <input id="filterBudget" type="number" min="0" step="1000" placeholder="Max price" />
+              <select id="filterRooms">
+                <option value="">Rooms</option>
+                <option value="1">1+</option>
+                <option value="2">2+</option>
+                <option value="3">3+</option>
+                <option value="4">4+</option>
+              </select>
+              <button class="secondary-button" id="clearFilters" type="button">Clear</button>
+            </div>
+            <div class="property-grid" id="allListingsGrid"></div>
+          </section>
+        </section>
+
+        <section class="view" id="listView">
+          <div class="form-layout">
+            <section>
+              <p class="eyebrow">Seller flow</p>
+              <h2>List a property</h2>
+              <form class="listing-form" id="listingForm">
+                <div class="field-row">
+                  <label>Title<input name="title" required placeholder="Bright apartment near Herastrau Park" /></label>
+                  <label>Location<input name="location" required placeholder="Bucharest, Aviatiei" /></label>
+                </div>
+                <div class="field-row">
+                  <label>Price EUR<input name="price" required type="number" min="10000" step="1000" placeholder="185000" /></label>
+                  <label>Rooms<input name="rooms" required type="number" min="1" max="12" placeholder="3" /></label>
+                </div>
+                <div class="field-row">
+                  <label>Surface sqm<input name="surface" required type="number" min="20" placeholder="82" /></label>
+                  <label>Parking
+                    <select name="parking">
+                      <option value="yes">Yes</option>
+                      <option value="no">No</option>
+                    </select>
+                  </label>
+                </div>
+                <label>Image URL<input name="image" placeholder="https://images.unsplash.com/..." /></label>
+                <label>Features<input name="features" placeholder="park, school, furnished, balcony" /></label>
+                <label>Description<textarea name="description" required rows="5" placeholder="Describe the property, neighborhood, and buyer fit."></textarea></label>
+                <button class="primary-button" type="submit">Publish property</button>
+              </form>
+            </section>
+            <aside class="seller-notes">
+              <h3>Seller checklist</h3>
+              <ul>
+                <li>AI confirms the listing is stored.</li>
+                <li>Buyers can match against it immediately.</li>
+                <li>Google Maps links are generated from the location.</li>
+                <li>Image understanding is marked as the paid bonus module.</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="dashboardView">
+          <div class="dashboard-grid">
+            <section class="dash-panel">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Memory</p>
+                  <h2>Saved buyer profile</h2>
+                </div>
+                <button class="quiet-button" id="resetProfile" type="button">Reset</button>
+              </div>
+              <div class="memory-list" id="memoryList"></div>
+            </section>
+            <section class="dash-panel">
+              <p class="eyebrow">Engagement</p>
+              <h2>Notifications</h2>
+              <div class="notifications" id="notifications"></div>
+            </section>
+            <section class="dash-panel wide">
+              <p class="eyebrow">Conversation history</p>
+              <h2>Recent assistant context</h2>
+              <div class="history-list" id="historyList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="architectureView">
+          <div class="architecture">
+            <p class="eyebrow">Technical delivery plan</p>
+            <h2>Production architecture recommendation</h2>
+            <div class="architecture-grid">
+              <article>
+                <h3>Frontend</h3>
+                <p>Next.js, TypeScript, Tailwind or shadcn/ui, responsive marketplace UI, Web Speech fallback, ElevenLabs widget or Conversational AI SDK.</p>
+              </article>
+              <article>
+                <h3>Backend</h3>
+                <p>NestJS or Next.js API routes, PostgreSQL with pgvector, Prisma ORM, Redis queues for notification and matching jobs.</p>
+              </article>
+              <article>
+                <h3>AI memory</h3>
+                <p>Per-user preference JSON, chat summaries, listing embeddings, token ledger, feedback loop that returns exactly three refined matches.</p>
+              </article>
+              <article>
+                <h3>Integrations</h3>
+                <p>Google OAuth, Google Maps Places/Distance Matrix, ElevenLabs voice agent, Stripe token packs, object storage for listing images.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="propertyCardTemplate">
+      <article class="property-card">
+        <div class="property-image"></div>
+        <div class="property-body">
+          <div class="property-title-row">
+            <h3></h3>
+            <button class="save-button" type="button" title="Save listing">♡</button>
+          </div>
+          <p class="property-location"></p>
+          <p class="property-description"></p>
+          <div class="property-meta"></div>
+          <div class="property-actions">
+            <a class="map-link" target="_blank" rel="noreferrer">Maps</a>
+            <button class="quiet-button feedback-good" type="button">Good fit</button>
+            <button class="quiet-button feedback-bad" type="button">Refine</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
